@@ -6,3 +6,4 @@
 data/** -text
 figures/** -text
 r3/*.csv -text
+LICENSE text eol=lf

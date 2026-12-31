@@ -2,7 +2,7 @@
 
 This code and data collection accompanies *Tolerance-dependent Markov accuracy windows in finite quantum reservoirs* by Xiaxia Cui, Renxin Yu, Qiang Tang, and Jau Tang. It contains the baseline calculations, the Round 2 transferability analysis, and the Round 3 fixed-horizon weak-coupling check.
 
-[Version 1.1.0](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.1.0) includes the [baseline](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.0.1), the comparisons across states, spectra and mode grids, and the fixed-horizon weak-coupling check. The accompanying article and its review files are not part of this repository.
+[Version 1.1.1](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.1.1) includes the [baseline](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.0.1), the comparisons across states, spectra and mode grids, and the fixed-horizon weak-coupling check. The accompanying article and its review files are not part of this repository.
 
 ## Research question
 For a specified initial state, error tolerance and Markov reference, which mechanism first ends the accuracy window, and can a sufficient window be evaluated from the known memory kernel and reference trajectory?
@@ -76,6 +76,8 @@ The analytical inequalities give sufficient error bounds. Their reported numeric
 `validity_window_scan` and `approximation_map` are additional generated diagnostic outputs. Source tables and column definitions are indexed in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
 
 ## Verification
+
+Version 1.1.1 normalizes the LICENSE line endings and checksum across Windows and GitHub downloads. All numerical data, scripts and figures are unchanged from v1.1.0.
 
 SHA256SUMS.txt lists the 56 files common to the repository and the compact reproducibility archive. Verify these files before regenerating results or figures. The repository also includes PNG and SVG exports, code documentation and Git settings.
 
