@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the authors and manuscript title when using this code or its data."
 type: software
 repository-code: "https://github.com/tomtaylor1992911-lang/markov-accuracy-windows"
-url: "https://github.com/tomtaylor1992911-lang/markov-accuracy-windows"
-version: "1.0.1"
+url: "https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.1.0"
+version: "1.1.0"
 title: "Markov accuracy windows in finite quantum reservoirs: reproducible code and data"
 authors:
   - family-names: Cui
@@ -14,7 +14,7 @@ authors:
     given-names: Qiang
   - family-names: Tang
     given-names: Jau
-date-released: 2026-10-30
+date-released: 2026-12-31
 license: MIT
 preferred-citation:
   type: unpublished

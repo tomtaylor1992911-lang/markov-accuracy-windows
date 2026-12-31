@@ -1,75 +1,40 @@
 # Markov accuracy windows in finite quantum reservoirs
 
-Public repository: https://github.com/tomtaylor1992911-lang/markov-accuracy-windows  
-Reproducible snapshot: `v1.0.1` (30 October 2026).
+This code and data collection accompanies *Tolerance-dependent Markov accuracy windows in finite quantum reservoirs* by Xiaxia Cui, Renxin Yu, Qiang Tang, and Jau Tang. It contains the baseline calculations, the Round 2 transferability analysis, and the Round 3 fixed-horizon weak-coupling check.
 
-Reproducible Python code and source data for **Tolerance-dependent Markov accuracy windows in finite quantum reservoirs** by Xiaxia Cui, Renxin Yu, Qiang Tang, and Jau Tang.
-
-This repository accompanies the revised research manuscript. No publication DOI is assigned here. It contains the numerical implementation, stored numerical data, and exported figures; the manuscript and peer-review correspondence are not included.
+[Version 1.1.0](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.1.0) includes the [baseline](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.0.1), the comparisons across states, spectra and mode grids, and the fixed-horizon weak-coupling check. The accompanying article and its review files are not part of this repository.
 
 ## Research question
-
 For a specified initial state, error tolerance and Markov reference, which mechanism first ends the accuracy window, and can a sufficient window be evaluated from the known memory kernel and reference trajectory?
 
 The calculation combines tolerance-resolved first crossings, a continuous reference with the same finite bandwidth, and a reference-defect bound. The finite Lorentzian reservoir is a quantitative benchmark. The analytical scalar construction applies to a convolution Volterra equation with a locally integrable kernel, a unique absolutely continuous solution normalized by `c(0)=1`, and the independently supplied survival-amplitude bound `|c(t)| <= 1`. The population comparison uses `P=|c|^2` and the specified exponential reference; it is not a general density-matrix or channel-error theorem.
 
-## Install
+For an excitation-conserving model with a vacuum bath, the same amplitude estimate yields a bound for arbitrary initial qubit states without an ancilla. The weak-coupling calculation uses a fixed even midpoint grid. The asymptotic first-exit result assumes nonzero detunings in opposite pairs with equal weights.
 
-Python 3.10 or newer is recommended. Only NumPy and Matplotlib are required.
+## Quick start
+
+From the repository or extracted archive root, use Python 3.10 or newer and install the listed packages. A virtual environment is optional.
 
 ```bash
-python -m venv .venv
-# Activate the environment using the command for your operating system.
 python -m pip install -r requirements.txt
-```
-
-The package requirements are `numpy>=2.0` and `matplotlib>=3.9`. The stored results were generated with deterministic NumPy algorithms. There are no fitting procedures, random seeds, or stochastic training stages.
-
-## Reproduce figures from the included data
-
-Run from the repository root:
-
-```bash
 python code/generate_figures.py --plot-only
+python r3/weak_coupling_fixed_horizon.py
 ```
 
-This reads the included CSV/JSON files and regenerates the PDF, SVG and PNG exports in `figures/`. It does not recompute the numerical trajectories or parameter scans. To redraw only Figure 1:
+The plot command regenerates the baseline and Round 2 figures from the supplied data. The PDF previews are in `figures/`. The Round 3 command independently recomputes the five weak-coupling rows and replaces `r3/weak_coupling_fixed_horizon.csv`. It only requires NumPy and SciPy. The baseline and Round 2 code use NumPy and Matplotlib. The weak-coupling script was developed with assistance from OpenAI Codex (GPT-6). It uses SciPy for diagonalization and NumPy for the time evolution. The calculation can be run offline without an AI service.
 
-```bash
-python code/revision_numerics.py --figure1-only
-```
+For the five-row weak-coupling CSV, a check on Windows with CPython 3.13.14, NumPy 2.5.1 and SciPy 1.18.1 reproduced the archived bytes using single-threaded linear algebra. Set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS to 1 before starting Python to repeat that check. Thread counts and math libraries can affect the last digits of the step-refinement difference.
 
-The overlap-corrected Figure 3, Figure 4 and Figure S1 can be redrawn without recomputation:
+## Data and full recomputation
 
-```bash
-python code/polish_analysis.py --certificate-figure-only
-python code/revision_numerics.py --residual-figures-only
-```
+- `data/reference_only_window_scan.csv` records the baseline observed and sufficient endpoints, including the 5% cases in Figure 3(d).
+- `data/transferability_summary.csv` records the Round 2 cases in Table 1. `data/transferability_results.json` gives the corresponding time horizons and refinement checks.
+- `r3/weak_coupling_fixed_horizon.csv` reports sampled population errors and reference bounds at fixed `W=16`, `Lambda=2`, `N_B=256` and `T=80` for an initially excited emitter in a vacuum bath. The fine time step is 0.00125. The zero-coupling coordinate is the first sample of a flat zero-error curve, and the error divided by coupling is left blank.
+- [DATA_DICTIONARY.md](DATA_DICTIONARY.md) lists the remaining input and output fields.
 
-All eight manuscript and supplementary figures were checked for legend, annotation and axis-label overlap on 30 October 2026. Layout corrections preserve the plotted arrays, line styles, axis limits and ticks.
+To recompute the baseline and Round 2 datasets, run `python code/generate_figures.py --compute-only`, then run the plot command above. The full scan is more expensive and overwrites generated files in `data/`. Frequencies are expressed in units of `Lambda/2`, and times in units of `2/Lambda`. The randomized grid uses fixed seed 2026.
 
-Individual plotting stages can also be run separately:
-
-```bash
-python code/revision_numerics.py --plot-only
-python code/polish_analysis.py --plot-only
-```
-
-## Recompute the numerical analysis
-
-```bash
-python code/generate_figures.py
-```
-
-This runs the baseline finite-reservoir calculations, convergence comparisons and cutoff-residual analysis, then the reference-defect and refined tolerance analyses, and finally redraws the figures. It overwrites generated files in `data/` and `figures/`. To keep computation and rendering separate:
-
-```bash
-python code/revision_numerics.py --compute-only
-python code/polish_analysis.py --compute-only
-python code/generate_figures.py --plot-only
-```
-
-Full recomputation is more expensive than plot-only reproduction. The large cutoff-sensitivity CSV contains the resolved curves for several cutoffs. Runtime summaries written during recomputation go to the repository-local `validation/` directory, which is ignored by Git; the numerical summaries required for plot-only use are also stored in `data/`.
+The analytical reference-defect inequalities give sufficient accuracy bounds. The recorded endpoints and finite-time maxima are numerical evaluations based on time sampling and, where specified, local refinement or quadrature. `SHA256SUMS.txt` records checksums for the original archive payload.
 
 ## Parameters and key values
 
@@ -83,7 +48,7 @@ The baseline numerical parameters are `hbar=1`, `Lambda=2`, `W=16`, `omega0=10`,
 | Reference-defect sufficient 5% endpoint | 102.7756444 |
 | Finite-grid rephasing scale | 100.5309649 |
 
-The stored scans use coupling ratios `gamma/Lambda = 0.01, 0.04, 0.10, 0.20` and tolerances `0.01, 0.02, 0.05, 0.10`. The initial scan uses 32, 64, 128 and 256 bath modes. The finite bandwidth is retained in the continuous reference.
+The baseline scans use coupling ratios `gamma/Lambda = 0.01, 0.04, 0.10, 0.20` and tolerances `0.01, 0.02, 0.05, 0.10`. The initial scan uses 32, 64, 128 and 256 bath modes. The finite bandwidth is retained in the continuous reference.
 
 ## Numerical interpretation
 
@@ -101,22 +66,19 @@ The analytical inequalities give sufficient error bounds. Their reported numeric
 | Figure 2 | `tolerance_transition` |
 | Figure 3 | `prospective_certificate` |
 | Figure 4 | `continuum_residual_benchmark` |
+| Figure 5 | `transferability_overview` |
 | Supplementary Figure S1 | `finite_bath_residual_diagnostic` |
 | Supplementary Figure S2 | `cutoff_sensitivity` |
 | Supplementary Figure S3 | `convergence_checks` |
 | Supplementary Figure S4 | `short_time_scaling` |
+| Supplementary Figure S5 | `bandwidth_and_channel_checks` |
 
 `validity_window_scan` and `approximation_map` are additional generated diagnostic outputs. Source tables and column definitions are indexed in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
 
-## Repository layout
+## Verification
 
-- `code/`: active numerical and plotting entry points.
-- `data/`: numerical source curves, parameter scans and JSON summaries.
-- `figures/`: PDF/SVG vector exports and high-resolution PNG previews.
-- `validation/`: local runtime output created during recomputation; not versioned.
+SHA256SUMS.txt lists the 56 files common to the repository and the compact reproducibility archive. Verify these files before regenerating results or figures. The repository also includes PNG and SVG exports, code documentation and Git settings.
 
-## License and citation
+## Attribution and licenses
 
-The Python code is released under the [MIT License](LICENSE). The numerical data and figure files are released under [Creative Commons Attribution 4.0 International](LICENSE-DATA.md). These licenses cover the material in this repository; they do not include third-party software, the unpublished manuscript or review correspondence.
-
-Please cite the authors and manuscript title when using this code or its data. Machine-readable citation metadata are in [CITATION.cff](CITATION.cff). A publication DOI should be added there when one becomes available.
+Please cite the authors and manuscript title above. See [CITATION.cff](CITATION.cff) for citation metadata. The Python source and its documentation use the [MIT license](LICENSE). Numerical datasets and generated figures use [CC BY 4.0](LICENSE-DATA.md).

@@ -97,3 +97,60 @@ Columns: `N_B`, `gamma_over_Lambda`, `tolerance`, `coarse_dt`, `fine_dt`, `coars
 Initial 64-case mode-count/coupling/tolerance first-crossing scan.
 
 Columns: `N_B`, `gamma_over_Lambda`, `gamma`, `tolerance`, `delta_omega`, `t_recurrence`, `horizon`, `t_first_exit`, `t_first_exit_over_recurrence`.
+
+
+---
+
+# Revision 2 transferability datasets
+
+## `channel_baseline_curves.csv`
+
+Baseline Lorentzian (`N_B=256`, `gamma/Lambda=0.04`) time traces of exact trace distances and reference-only certificates for `|e>`, `|+>`, and worst-case qubit channel distance `D_max`.
+
+Columns: `time`, `D_e`, `D_plus`, `D_max`, `B_e`, `B_plus`, `B_max`, `E_m`.
+
+## `channel_certificate_scan.csv`
+
+Observed and reference-certified endpoints across four couplings (`0.01, 0.04, 0.10, 0.20`), three state modes (`e`, `plus`, `max`), and four tolerances (`0.01, 0.02, 0.05, 0.10`).
+
+Columns: `gamma_over_Lambda`, `gamma`, `state_mode`, `tolerance`, `observed_exit`, `certified_end`, `step_refinement_diff`.
+
+## `transferability_summary.csv`
+
+Main-text Table 1 summary across all seven spectral/discretization/Lamb-shift bath models.
+
+Columns: `id`, `label`, `gamma`, `bandwidth`, `tau_mem`, `gamma_tau_mem`, `delta_star_e`, `delta_star_max`, `eps_N_pre_e`, `obs_e_001`, `cert_e_001`, `obs_e_005`, `cert_e_005`, `obs_plus_005`, `cert_plus_005`, `obs_max_005`, `cert_max_005`.
+
+## `transfer_<model_id>.csv`
+
+Individual time traces (observed, continuous-reference, discretization error, and reference-only bounds for `|e>`, `|+>`, and `D_max`) for each of the seven models in `transferability_summary.csv`.
+
+Columns: `time`, `D_e`, `D_plus`, `D_max`, `D_ref_e`, `D_ref_plus`, `D_ref_max`, `disc_err_e`, `disc_err_c`, `B_e`, `B_plus`, `B_max`.
+
+## `bandwidth_scan.csv`
+
+Continuous finite-band Lorentzian convergence toward the exact analytic infinite-band solution for `W/Lambda = 4, 8, 16, 32, inf` across four couplings.
+
+Columns: `gamma_over_Lambda`, `gamma`, `W_over_Lambda`, `tau_mem`, `gamma_tau_mem`, `peak_time`, `delta_star`, `max_band_truncation_error_0_20`, `gauss768_1024_diff`.
+
+## `universal_ceiling_scaling.csv`
+
+Continuous transient ceiling `delta_star` versus dimensionless memory parameter `eta = gamma * tau_mem` across infinite-band Lorentzian, finite-band Lorentzian (`W/Lambda=8`), Gaussian, and semicircular 1D chain spectra.
+
+Columns: `spectrum`, `eta_gamma_tau_mem`, `gamma`, `tau_mem`, `delta_star`, `delta_star_over_eta`.
+
+## `fig1_inset_correlation.csv`
+
+Short-time (`0 <= t <= 3`) normalized bath correlation traces (`N_B=32`, `N_B=256`, continuous `W=16`, and infinite-band envelope `exp(-Lambda*t)`) used for the Figure 1(a) inset.
+
+Columns: `time`, `corr_N32`, `corr_N256`, `corr_W`, `lorentzian_envelope`.
+
+## `transferability_results.json`
+
+Complete structured JSON summary of all Round 2 transferability computations, dense `eigh` checks, Gauss-Legendre convergence checks, step-refinement diffs, and inequality validations.
+
+The summary key `universal_scaling_eta_004` refers to the nearest sampled point to 0.04. Its actual value is 0.036238983183884785. Use the eta_gamma_tau_mem column of universal_ceiling_scaling.csv for the exact coordinates in Figure 5(d).
+
+## `r3/weak_coupling_fixed_horizon.csv`
+
+Each row gives `gamma_over_lambda`, `gamma`, the fixed `horizon`, and `fine_step`. `sampled_max_error` is the largest absolute excited-state population error on the grid, with its earliest maximizing sample in `time_of_sampled_max_error`. `sampled_max_error_over_gamma` is undefined at zero coupling. `sampled_max_first_order_error` is the sampled maximum of the magnitude of the linearized population error. `sampled_max_reference_bound` is the largest numerically evaluated sufficient population bound, with its earliest maximizing sample in `time_of_sampled_max_bound`. `error_max_change_from_double_step` compares the sampled error maxima on the fine grid and its every-other-point grid.

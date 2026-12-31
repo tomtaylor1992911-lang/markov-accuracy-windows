@@ -5,3 +5,4 @@
 *.txt text eol=lf
 data/** -text
 figures/** -text
+r3/*.csv -text
