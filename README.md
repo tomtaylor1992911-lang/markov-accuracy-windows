@@ -2,7 +2,7 @@
 
 This code and data collection accompanies *Tolerance-dependent Markov accuracy windows in finite quantum reservoirs* by Xiaxia Cui, Renxin Yu, Qiang Tang, and Jau Tang. It contains the baseline calculations, the Round 2 transferability analysis, and the Round 3 fixed-horizon weak-coupling check.
 
-[Version 1.1.1](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.1.1) includes the [baseline](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.0.1), the comparisons across states, spectra and mode grids, and the fixed-horizon weak-coupling check. The accompanying article and its review files are not part of this repository.
+[Version 1.1.2](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.1.2) includes the [baseline](https://github.com/tomtaylor1992911-lang/markov-accuracy-windows/tree/v1.0.1), the comparisons across states, spectra and mode grids, and the fixed-horizon weak-coupling check. The accompanying article and its review files are not part of this repository.
 
 ## Research question
 For a specified initial state, error tolerance and Markov reference, which mechanism first ends the accuracy window, and can a sufficient window be evaluated from the known memory kernel and reference trajectory?
@@ -21,7 +21,9 @@ python code/generate_figures.py --plot-only
 python r3/weak_coupling_fixed_horizon.py
 ```
 
-The plot command regenerates the baseline and Round 2 figures from the supplied data. The PDF previews are in `figures/`. The Round 3 command independently recomputes the five weak-coupling rows and replaces `r3/weak_coupling_fixed_horizon.csv`. It only requires NumPy and SciPy. The baseline and Round 2 code use NumPy and Matplotlib. The weak-coupling script was developed with assistance from OpenAI Codex (GPT-6). It uses SciPy for diagonalization and NumPy for the time evolution. The calculation can be run offline without an AI service.
+The plot command regenerates the baseline and Round 2 figures from the supplied data using NumPy and Matplotlib. PDF previews are in `figures/`.
+
+The Round 3 command recomputes the five weak-coupling rows offline and replaces `r3/weak_coupling_fixed_horizon.csv`. It uses SciPy for diagonalization and NumPy for time evolution.
 
 For the five-row weak-coupling CSV, a check on Windows with CPython 3.13.14, NumPy 2.5.1 and SciPy 1.18.1 reproduced the archived bytes using single-threaded linear algebra. Set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS to 1 before starting Python to repeat that check. Thread counts and math libraries can affect the last digits of the step-refinement difference.
 
@@ -77,7 +79,7 @@ The analytical inequalities give sufficient error bounds. Their reported numeric
 
 ## Verification
 
-Version 1.1.1 normalizes the LICENSE line endings and checksum across Windows and GitHub downloads. All numerical data, scripts and figures are unchanged from v1.1.0.
+Version 1.1.2 updates the run instructions, citation metadata and checksums. The scripts, numerical data and figures are unchanged.
 
 SHA256SUMS.txt lists the 56 files common to the repository and the compact reproducibility archive. Verify these files before regenerating results or figures. The repository also includes PNG and SVG exports, code documentation and Git settings.
 
